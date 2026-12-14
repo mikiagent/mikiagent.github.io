@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SelfVestor</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: #090b0f; color: #eef2f7; line-height: 1.65; }
+    main { max-width: 740px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 1.85rem; margin-bottom: 6px; }
+    h2 { font-size: 1.15rem; margin-top: 28px; }
+    p, li { color: #c7d1de; }
+    a { color: #38e5a1; }
+    .meta { color: #9aa7b8; font-size: 0.9rem; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SelfVestor Privacy Policy</h1>
+    <p class="meta">Effective Date: December 14, 2026 &middot; Publisher: Milan Kinzy (MagnetikLabs)</p>
+
+    <p>SelfVestor is a personal-first, local-first iOS financial Trajectory app. Your privacy is built into the architecture: <strong>we do not collect your data</strong>, we operate <strong>zero SelfVestor backend servers</strong>, and we include <strong>zero third-party analytics, crash-reporting, or advertising SDKs</strong>.</p>
+
+    <h2>1. Data Not Collected</h2>
+    <p>SelfVestor does not require an account, login, or sign-up. We do not collect, transmit, sell, or share your name, email address, financial account balances, transactions, or device identifiers.</p>
+
+    <h2>2. On-Device Storage</h2>
+    <p>All account balances, APR Overrides, minimum payments, income schedules, fixed obligations, and cash cushion settings are stored locally on your iPhone in SwiftData inside the app's private sandbox.</p>
+
+    <h2>3. Optional SimpleFIN Bridge Sync</h2>
+    <p>By default, SelfVestor runs offline using a realistic Demo Trajectory and manual accounts. If you choose to connect your own SimpleFIN Bridge Setup Token:</p>
+    <ul>
+      <li>Your iPhone exchanges the one-time Setup Token directly with SimpleFIN Bridge over HTTPS to obtain an Access URL.</li>
+      <li>The Access URL is stored exclusively in the iOS Keychain on your device and never leaves the Keychain except to authorize your direct HTTPS requests to SimpleFIN Bridge.</li>
+      <li>SelfVestor does not proxy, log, or see your SimpleFIN credentials or financial data.</li>
+    </ul>
+
+    <h2>4. Deleting Your Data</h2>
+    <p>You can disconnect SimpleFIN at any time inside the app's Connect sheet. Disconnecting deletes the SimpleFIN Access URL from the iOS Keychain and removes synced SimpleFIN accounts from local SwiftData storage. Uninstalling SelfVestor removes all remaining local data from your device.</p>
+
+    <h2>5. Informational Estimates Only</h2>
+    <p>All Trajectory projections, debt-free dates, and Money Moves are deterministic mathematical estimates for personal planning purposes and do not constitute financial, tax, or legal advice.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have questions about this Privacy Policy, email <a href="mailto:milan.kinzy@gmail.com">milan.kinzy@gmail.com</a> or visit the <a href="/selfvestor/support/">SelfVestor Support page</a>.</p>
+
+    <p><a href="/">Back to MagnetikApps</a></p>
+  </main>
+</body>
+</html>
