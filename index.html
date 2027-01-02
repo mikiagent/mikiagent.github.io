@@ -1,57 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MagnetikApps — Tactile iOS Puzzle Games</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagnetikLabs &amp; MagnetikApps | Official iOS App Portfolio</title>
+  <meta name="description" content="Official iOS app and game portfolio for MagnetikLabs and MagnetikApps (18 live apps on the Apple App Store), plus support, privacy policy, and app-ads.txt.">
   <style>
-    :root { --bg: #0f141c; --card: #18202c; --text: #eef2f7; --muted: #9aa7b8; --accent: #38bdf8; }
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --accent: #1D4ED8;
+      --accent-dark: #1E40AF;
+      --border: #E5E7EB;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    main { max-width: 780px; margin: 0 auto; padding: 48px 24px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-    p.lead { color: var(--muted); margin-top: 0; }
-    .grid { display: grid; gap: 16px; margin: 32px 0; }
-    .card { background: var(--card); border: 1px solid #263244; border-radius: 14px; padding: 20px; }
-    .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    .card p { margin: 0; color: var(--muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 32px; padding-top: 20px; border-top: 1px solid #263244; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer { margin-top: 40px; font-size: 0.875rem; color: var(--muted); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 0; position: sticky; top: 0; z-index: 20;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .links a:hover { color: var(--ink); }
+    .hero { padding: 44px 0 28px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 10px; line-height: 1.12; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 22px; max-width: 680px; font-size: 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 48px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card-top { display: flex; align-items: center; gap: 14px; }
+    .card-top img { border-radius: 14px; border: 1px solid var(--border); flex-shrink: 0; background: #F3F4F6; }
+    .card h3 { margin: 0 0 3px; font-size: 17px; line-height: 1.25; }
+    .meta { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .store-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+      border-radius: 10px; background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 700;
+      padding: 0 14px;
+    }
+    .store-btn:hover { background: var(--accent-dark); }
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 28px 0; font-size: 13px; color: var(--muted);
+    }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .foot a { text-decoration: underline; margin-right: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <main>
-    <h1>MagnetikApps</h1>
-    <p class="lead">Independent iOS puzzle studio building offline-first logic games.</p>
+  <header>
+    <div class="container nav">
+      <div class="brand">MagnetikLabs &amp; MagnetikApps</div>
+      <nav class="links" aria-label="Footer and legal links">
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/catalog.json">catalog.json</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="grid">
-      <div class="card">
-        <h2>BoltDrop: Unscrew Puzzle</h2>
-        <p>Unbolt layered plates into two active 3-slot toolboxes without filling the 5-slot tray.</p>
-      </div>
-      <div class="card">
-        <h2>VektorOut: Arrow Escape</h2>
-        <p>Clear dense 4-way and 8-way directional arrow grids in the right sequence.</p>
-      </div>
-      <div class="card">
-        <h2>PixLoop: Pixel Blaster</h2>
-        <p>Send color blasters onto a conveyor loop to clear pixel art before the 5 holding slots jam.</p>
-      </div>
-      <div class="card">
-        <h2>MelonDrop: Fruit Merge</h2>
-        <p>Drop juicy spheres into the orchard bin to merge up 11 tiers and pop giant watermelons before overflowing.</p>
+  <main class="container">
+    <section class="hero">
+      <h1>18 Live iOS Apps &amp; Games</h1>
+      <p class="sub">Official App Store catalog for MagnetikLabs and MagnetikApps (Apple Developer Artist ID 1793826884). Browse puzzle games, arcade titles, music tools, and offline utilities.</p>
+      <div class="filters" role="tablist" aria-label="Filter apps by category">
+        <button class="filter-btn active" data-filter="all">All (18)</button>
+        <button class="filter-btn" data-filter="games">Games</button>
+        <button class="filter-btn" data-filter="utilities">Tools &amp; Productivity</button>
       </div>
     </section>
 
-    <nav>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/support/">Support</a>
-      <a href="/terms/">Terms of Use</a>
-    </nav>
-
-    <footer>&copy; 2026 MagnetikApps. All rights reserved.</footer>
+    <section class="grid" id="appGrid">
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/7a/b5/cf7ab58a-794e-1d59-1a24-a27e14a9f1bd/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="BoltDrop: Unscrew Puzzle app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>BoltDrop: Unscrew Puzzle</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Unbolt layered plates and sort matching screws into two active 3-slot toolboxes without filling the 5-slot overflow tray.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6839912314" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0d/0c/a3/0d0ca310-4ae2-99c9-da72-9f6443465a79/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="ChainLex: Word Cascade app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>ChainLex: Word Cascade</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>ChainLex: Word Cascade is a fast, tactical 6x7 word-chaining puzzle packed with multiplier gems and cascading tiles.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6841742556" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b7/48/38/b7483818-d477-33a7-b067-0434f56997b5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Dry the Ocean app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>Dry the Ocean</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Stakeholders asked you to boil the ocean. You brought a tiny beach crew and a lot of buckets.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6853994065" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/44/88/66/44886612-1026-f760-a845-2bf056c4f8d9/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.jpg" alt="Hell&#x27;s Belles app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>Hell&#x27;s Belles</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>The dead are walking and the trail to Hell&#x27;s Gate is sixty days long. Strap on your star, Sheriff.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6837202489" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/9e/8c/9e9e8c67-7c01-4978-4071-7b3953bbfb3f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="MelonDrop: Fruit Merge Pop app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>MelonDrop: Fruit Merge Pop</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Aim, drop, and merge matching fruits to evolve them from cherries and strawberries into a giant golden watermelon.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6839923459" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/3f/f1/513ff15c-c189-5150-eeae-ef6963eaeae0/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="NeonCore: Idle Tower Defense app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>NeonCore: Idle Tower Defense</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Stand your ground as a lone glowing tower against escalating swarms of neon polygons.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6841800165" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/3b/e4/b83be469-f910-4107-d91f-60ffaf893b4a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="PixLoop: Pixel Blaster app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>PixLoop: Pixel Blaster</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Launch color-matched blasters onto an orbiting conveyor loop to chip away vibrant pixel mosaics across 60 verified levels. Plan...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6839923397" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a4/19/e7/a419e72c-4232-7ace-6b75-6dea65377d7f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="RuneScribe: Idle Text RPG app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>RuneScribe: Idle Text RPG</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>RuneScribe: Idle Text RPG is a classic medieval idle RPG built around a live Adventure Chronicle, 9 authentic 1-99 skills, deep...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6842769490" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/68/b5/86/68b5861d-64e4-ce92-f510-41825a3145cb/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="StackSpell: Word Collapse app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>StackSpell: Word Collapse</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>StackSpell: Word Collapse is a tactile themed word puzzle where every cleared word reshapes the board.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6841742129" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9c/47/fd/9c47fd53-10a3-2f7a-0922-3da2936c4dbe/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="SwapGrid: Word Tiles app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>SwapGrid: Word Tiles</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>SwapGrid: Word Tiles is a crisp, strategic 5x5 word-swap puzzle where every move counts.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6841741403" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/61/18/ed/6118ed04-6faf-4972-2a27-c29554368dd0/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="TileLoom: Word Wheel app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>TileLoom: Word Wheel</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>TileLoom: Word Wheel is a calm, offline-first word puzzle where you trace letters on a carved wooden wheel to weave intersecting...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6841740418" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="games">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/eb/18/de/eb18de3d-cdc9-a58b-011b-63cbed839d9c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="VektorOut: Arrow Escape app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>VektorOut: Arrow Escape</h3>
+            <span class="meta">Games | Free</span>
+          </div>
+        </div>
+        <p>Untangle compact 4-way and 8-way directional arrow boards across 60 handcrafted logic levels. Tap any arrow with an open sightline...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6839923232" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="photo &amp; video">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/98/06/ee980677-a3fe-52f0-e24b-a9a346e58b9d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="AegisVault: Photo Vault app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>AegisVault: Photo Vault</h3>
+            <span class="meta">Photo &amp; Video | Free</span>
+          </div>
+        </div>
+        <p>AegisVault is a 100% offline encrypted photo vault built for people who refuse to upload private photos to cloud servers or ad...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6843606412" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="finance">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/c6/12/c4c612ca-6e01-81fe-5f1b-ab6b17572a4c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="DoorLedger: Landlord Ledger app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>DoorLedger: Landlord Ledger</h3>
+            <span class="meta">Finance | Free</span>
+          </div>
+        </div>
+        <p>DoorLedger is a private, offline-first rental property ledger built for independent landlords managing 1 to 15 units. No tenant...</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6845740443" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="music">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/b5/35/8bb535fd-61a9-a673-2eae-5e135bde36f7/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="FretLine: Guitar Tuner app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>FretLine: Guitar Tuner</h3>
+            <span class="meta">Music | Free</span>
+          </div>
+        </div>
+        <p>FretLine is a fast, accurate, offline-first guitar tuner built for acoustic, electric, and classical players.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6842025399" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="productivity">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/36/d8/2436d8bc-8124-a625-d6b5-5be0c21403c7/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="MindMelt: Focus Pet app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>MindMelt: Focus Pet</h3>
+            <span class="meta">Productivity | Free</span>
+          </div>
+        </div>
+        <p>MindMelt turns screen-time discipline into a daily habit you actually care about.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6842761761" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="education">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/05/e2/a905e2ec-85d5-9919-2e7e-2c07517037b7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="read. by MagnetikLabs app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>read. by MagnetikLabs</h3>
+            <span class="meta">Education | Free</span>
+          </div>
+        </div>
+        <p>Read with your ears. Remember what you read.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6832073027" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+      <article class="card" data-genre="productivity">
+        <div class="card-top">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/ae/8c/90ae8c0a-ccf9-88e1-674b-838b53028222/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="WouldYouIQ app icon" width="64" height="64" loading="lazy">
+          <div>
+            <h3>WouldYouIQ</h3>
+            <span class="meta">Productivity | Free</span>
+          </div>
+        </div>
+        <p>WouldYouIQ turns an overwhelming task list into one clear next move.</p>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6808812894" target="_blank" rel="noopener">View on App Store &rarr;</a>
+      </article>
+    </section>
   </main>
+
+  <footer>
+    <div class="container foot">
+      <div><strong>MagnetikLabs / MagnetikApps</strong> | Official Developer Hub</div>
+      <div>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="/catalog.json">catalog.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#appGrid .card');
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        btns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filter;
+        cards.forEach(c => {
+          const g = c.dataset.genre;
+          const show = (f === 'all') || (f === 'games' && g === 'games') || (f === 'utilities' && g !== 'games');
+          c.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
